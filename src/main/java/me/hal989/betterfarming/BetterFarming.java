@@ -45,6 +45,7 @@ public class BetterFarming extends JavaPlugin implements SlimefunAddon {
     @Override
     public void onEnable() {
         plugin = this;
+        getLogger().info("✦ 🌾 Loading BetterFarming... ✦ | Original BetterFarming by HAL989 | Maintained by wickidcow");
         new BlockBreakHandler(this);
 
         betterFarming = new ItemGroup(
