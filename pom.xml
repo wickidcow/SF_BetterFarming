@@ -2,7 +2,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>io.github.wickidcow</groupId>
     <artifactId>SF_BetterFarming</artifactId>
-    <version>1.0.3</version>
+    <version>1.0.4</version>
     <name>SF_BetterFarming</name>
     <description>Maintained BetterFarming with preserved classic progression, modern vegetation and configurable drop chances.</description>
     <url>https://github.com/wickidcow/SF_BetterFarming</url>
