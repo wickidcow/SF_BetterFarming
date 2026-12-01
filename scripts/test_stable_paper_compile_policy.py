@@ -3,6 +3,8 @@
 from pathlib import Path
 import unittest
 
+from test_immutable_release_policy import TRIGGER, verify_policy
+
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github/workflows/maven.yml"
 LANE = "      - name: Verify stable Paper 26.3 API source compatibility\n"
@@ -28,8 +30,7 @@ def verify(workflow: str) -> None:
         raise ValueError("universal Java21 JAR must retain 1.21.11 baseline")
     if "javap -verbose -classpath" not in suffix or "major version: 65" not in suffix:
         raise ValueError("Java21 distributable guard must remain")
-    if "if: startsWith(github.ref, 'refs/tags/v')" not in suffix:
-        raise ValueError("immutable tag-only release guard must remain")
+    verify_policy(workflow)
 
 
 class StablePaperCompilePolicyTest(unittest.TestCase):
@@ -74,8 +75,8 @@ class StablePaperCompilePolicyTest(unittest.TestCase):
                       "test_stable_paper_compile_policy.py' --skip")
 
     def test_tag_only_publisher_must_remain(self):
-        self.mutation("if: startsWith(github.ref, 'refs/tags/v')",
-                      "if: github.event_name == 'workflow_dispatch'")
+        self.mutation(TRIGGER,
+                      "        if: github.event_name == 'workflow_dispatch'\n")
 
 
 if __name__ == "__main__":
